@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IKACHI X XiT</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background-color: #000;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    h1 {
+      font-size: 28px;
+      color: cyan;
+      text-shadow: 0 0 15px cyan;
+      margin-bottom: 30px;
+    }
+
+    input {
+      background-color: cyan;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 15px;
+      margin: 10px;
+      width: 220px;
+      font-size: 16px;
+      color: black;
+    }
+
+    button {
+      background-color: cyan;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 40px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #00e0e0;
+    }
+
+    .footer {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+      color: cyan;
+      font-size: 12px;
+      text-shadow: 0 0 10px cyan;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg"></canvas>
+
+  <div class="container">
+    <h1>IKACHI X XiT</h1>
+    <input id="user" type="text" placeholder="USER :" />
+    <input id="pass" type="password" placeholder="PASSWORD :" />
+    <button onclick="login()">LOG IN</button>
+    <div class="footer">IKACHI xyz</div>
+  </div>
+
+  <script>
+    // Falling dots animation
+    const canvas = document.getElementById('bg');
+    const ctx = canvas.getContext('2d');
+    let w, h;
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const dots = [];
+    for (let i = 0; i < 150; i++) {
+      dots.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2 + 1,
+        s: Math.random() * 2 + 0.5,
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = 'cyan';
+      for (let dot of dots) {
+        ctx.beginPath();
+        ctx.arc(dot.x, dot.y, dot.r, 0, Math.PI * 2);
+        ctx.fill();
+        dot.y += dot.s;
+        if (dot.y > h) dot.y = 0;
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+
+    // Login logic (just fake, does nothing)
+    function login() {
+      const u = document.getElementById('user').value;
+      const p = document.getElementById('pass').value;
+      if (u === 'ikachixbrahim' && p === 'brahimxxiter?') {
+        alert('Welcome, IKACHI!');
+      } else {
+        alert('Incorrect user or password');
+      }
+    }
+  </script>
+</body>
+</html>
